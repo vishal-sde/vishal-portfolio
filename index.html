@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal S — Java Backend Developer</title>
+<meta name="description" content="Portfolio of Vishal S, a Java / Spring Boot backend developer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080D'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='700' fill='%23FFB020' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a href="#session" class="skip-link">Skip to content</a>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span>vishal@backend</span>
+    <span class="env-tag" aria-hidden="true">· env: production</span>
+  </div>
+  <nav class="topbar-nav" aria-label="Jump to query">
+    <button type="button" data-jump="q-about">about</button>
+    <button type="button" data-jump="q-projects">projects</button>
+    <button type="button" data-jump="q-architecture">architecture</button>
+    <button type="button" data-jump="q-skills">skills</button>
+    <button type="button" data-jump="q-contact">contact</button>
+    <a class="nav-resume" href="files/Vishal_S_Resume.pdf" target="_blank" rel="noopener">resume ↗</a>
+  </nav>
+  <div class="topbar-right" id="clock" aria-hidden="true">00:00:00</div>
+</header>
+
+<main id="session">
+
+  <!-- ===================== MOTD / HERO ===================== -->
+  <section class="motd" aria-label="Introduction">
+    <pre class="motd-log" id="motd-log" aria-hidden="true"></pre>
+    <div class="motd-fallback">
+      <p>$ ssh vishal@backend</p>
+      <p>connecting... authenticated.</p>
+      <p>role: <strong>Java Backend Developer</strong> · Spring Boot · REST APIs</p>
+      <p>location: Thanjavur, Tamil Nadu — open to relocate</p>
+    </div>
+    <h1 class="motd-name">Vishal S<span class="cursor" aria-hidden="true">_</span></h1>
+    <p class="motd-tag">I build Java / Spring Boot backend systems that handle authentication, concurrency, databases, and deployment.</p>
+    <div class="hero-ctas">
+      <a class="hero-btn hero-btn-primary" href="#q-projects" data-jump="q-projects">View Projects</a>
+      <a class="hero-btn" href="files/Vishal_S_Resume.pdf" target="_blank" rel="noopener">Download Resume ↓</a>
+      <a class="hero-btn" href="https://github.com/vishal-sde" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+
+  <!-- ===================== CLASS DECLARATION (opens the "controller") ===================== -->
+  <div class="class-decl" aria-hidden="true">
+    <div class="class-decl-inner">
+      <span class="ann">@RestController</span><br>
+      <span class="ann">@RequestMapping</span><span class="punc">(</span><span class="str">"/api"</span><span class="punc">)</span><br>
+      <span class="kwjava">public class</span> <span class="cls">VishalController</span> <span class="punc">{</span>
+    </div>
+  </div>
+
+  <!-- ===================== ENGINEERING FOCUS (class field) ===================== -->
+  <div class="class-decl class-field" aria-hidden="true">
+    <div class="class-decl-inner">
+      <span class="kwjava">private final</span> List&lt;String&gt; <span class="fld">engineeringFocus</span> = List.<span class="ann">of</span><span class="punc">(</span><br>
+      <span class="focus-list">
+        <span class="str">"Concurrent systems"</span>, <span class="str">"REST API architecture"</span>,
+        <span class="str">"Authentication &amp; authorization"</span>, <span class="str">"Relational database design"</span>,
+        <span class="str">"Distributed locking"</span>, <span class="str">"Production deployment"</span>
+      </span><br>
+      <span class="punc">);</span>
+    </div>
+  </div>
+
+  <!-- ===================== QUERY 1: ABOUT ===================== -->
+  <section class="qblock" id="q-about">
+    <div class="query">
+      <div class="annotations">
+        <span class="ann">@GetMapping</span><span class="punc">(</span><span class="str">"/about"</span><span class="punc">)</span><br>
+        <span class="ann">@Query</span><span class="punc">(</span><span class="str">"SELECT * FROM about"</span><span class="punc">)</span>
+      </div>
+      <span class="prompt">vishal@backend:~$</span>
+      <code><span class="cmd">curl</span> <span class="flag">-s</span> <span class="path">localhost:8080/api/about</span> <span class="pipe">|</span> <span class="tool">jq</span></code>
+    </div>
+    <div class="result">
+      <div class="response-line">
+        <span class="status-badge">200 OK</span>
+        <span class="response-detail">1 row · 8ms</span>
+      </div>
+      <div class="card about-card">
+        <p>
+          Self-taught backend developer. Built two production-style
+          Spring&nbsp;Boot REST APIs from scratch — covering authentication,
+          distributed locking, database design, and containerized
+          deployment.
+        </p>
+        <p>
+          Comfortable across the backend stack: Java, Spring Boot, Spring
+          Security, MySQL, Redis, and Docker. Looking for a Java / Spring
+          Boot backend developer role to build on this foundation.
+        </p>
+        <div class="badge-row">
+          <span class="badge">open to relocate</span>
+          <span class="badge badge-live"><span class="pulse" aria-hidden="true"></span>Java Backend Developer · open to full-time roles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUERY 2: PROJECTS ===================== -->
+  <section class="qblock" id="q-projects">
+    <div class="query">
+      <div class="annotations">
+        <span class="ann">@GetMapping</span><span class="punc">(</span><span class="str">"/projects"</span><span class="punc">)</span><br>
+        <span class="ann">@Query</span><span class="punc">(</span><span class="str">"SELECT * FROM projects ORDER BY endpoints DESC"</span><span class="punc">)</span>
+      </div>
+      <span class="prompt">vishal@backend:~$</span>
+      <code><span class="cmd">curl</span> <span class="flag">-s</span> <span class="path">"localhost:8080/api/projects?sort=endpoints,desc"</span> <span class="pipe">|</span> <span class="tool">jq</span></code>
+    </div>
+    <div class="result">
+      <div class="response-line">
+        <span class="status-badge">200 OK</span>
+        <span class="response-detail">2 rows · 14ms</span>
+      </div>
+
+      <div class="card table-card">
+        <table class="data-table">
+          <caption class="sr-only">Projects</caption>
+          <thead>
+            <tr>
+              <th scope="col">project</th>
+              <th scope="col">stack</th>
+              <th scope="col">highlights</th>
+              <th scope="col">links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-label="project">
+                <span class="row-title">Evently</span>
+                <span class="row-sub">event booking &amp; concurrent seat reservation</span>
+              </th>
+              <td data-label="stack">
+                <div class="tags">
+                  <span class="tag t-java">Java 21</span>
+                  <span class="tag t-boot">Spring Boot</span>
+                  <span class="tag t-cache">Redis / Redisson</span>
+                  <span class="tag t-db">MySQL</span>
+                  <span class="tag t-ops">Docker</span>
+                </div>
+              </td>
+              <td data-label="highlights">
+                <ul>
+                  <li>25+ REST endpoints — discovery, booking lifecycle, wishlists, reviews, admin analytics</li>
+                  <li>JWT auth (Spring Security / OAuth2) + Google Sign-In, role-based access</li>
+                  <li>Distributed locking with Redis + Redisson — no double-booked seats under load</li>
+                  <li>Flyway-versioned schema, deployed to Railway, CI via GitHub Actions</li>
+                </ul>
+              </td>
+              <td data-label="links">
+                <a class="link-btn" href="https://eventbooking-production-e86a.up.railway.app/" target="_blank" rel="noopener">live demo</a>
+                <a class="link-btn link-btn-ghost" href="https://github.com/vishal-sde/eventbooking" target="_blank" rel="noopener">source</a>
+                <a class="link-btn link-btn-ghost" href="#q-architecture" data-jump="q-architecture">architecture</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" data-label="project">
+                <span class="row-title">Inventory Management API</span>
+                <span class="row-sub">secure REST API for products &amp; categories</span>
+              </th>
+              <td data-label="stack">
+                <div class="tags">
+                  <span class="tag t-java">Java 21</span>
+                  <span class="tag t-boot">Spring Boot</span>
+                  <span class="tag t-db">JPA / Hibernate</span>
+                  <span class="tag t-test">JUnit 5 / Mockito</span>
+                  <span class="tag t-ops">Docker Compose</span>
+                </div>
+              </td>
+              <td data-label="highlights">
+                <ul>
+                  <li>Full CRUD, input validation, global exception handling</li>
+                  <li>Layered controller → service → repository, DTOs decouple API from entities</li>
+                  <li>Pagination, sorting, search/filter via Spring Data JPA</li>
+                  <li>20+ unit tests · endpoints documented with Swagger/OpenAPI</li>
+                </ul>
+              </td>
+              <td data-label="links">
+                <a class="link-btn link-btn-ghost" href="https://github.com/vishal-sde/inventory-management-api" target="_blank" rel="noopener">source</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUERY: ARCHITECTURE (Evently deep dive) ===================== -->
+  <section class="qblock" id="q-architecture">
+    <div class="query">
+      <div class="annotations">
+        <span class="ann">@Service</span><br>
+        <span class="ann">@Query</span><span class="punc">(</span><span class="str">"EXPLAIN bookingFlow"</span><span class="punc">)</span>
+      </div>
+      <span class="prompt">vishal@backend:~$</span>
+      <code><span class="cmd">curl</span> <span class="flag">-sv</span> <span class="path">-X POST localhost:8080/api/bookings/42/seats/7</span></code>
+    </div>
+    <div class="result">
+      <div class="response-line">
+        <span class="status-badge">200 OK</span>
+        <span class="response-detail">race condition avoided · lock held 4ms</span>
+      </div>
+      <div class="card arch-card">
+        <h3 class="arch-title">Evently — how a double-booked seat is prevented</h3>
+        <div class="flow">
+          <div class="flow-step">Client — taps "Book seat 7"</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">POST /api/bookings/42/seats/7</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">Spring Security — JWT filter validates the token</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">BookingService.reserveSeat()</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step">Redisson — RLock.tryLock("seat:42:7")</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-step flow-step-highlight">MySQL — check availability, write booking, commit, unlock</div>
+        </div>
+        <p>
+          Two people can tap "Book" on the same seat within
+          milliseconds of each other. Without protection, both
+          requests could pass the availability check before either
+          one writes to the database — resulting in a double-booked
+          seat.
+        </p>
+        <p>
+          Evently guards this with a Redisson distributed lock keyed
+          by seat ID: the first request acquires the lock, confirms
+          the seat is still open, writes the booking, then releases
+          it. The second request waits briefly, then fails fast with
+          a clear "seat no longer available" response instead of
+          corrupting the booking table.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUERY 3: SKILLS ===================== -->
+  <section class="qblock" id="q-skills">
+    <div class="query">
+      <div class="annotations">
+        <span class="ann">@GetMapping</span><span class="punc">(</span><span class="str">"/skills"</span><span class="punc">)</span><br>
+        <span class="ann">@Query</span><span class="punc">(</span><span class="str">"SELECT * FROM skills GROUP BY category"</span><span class="punc">)</span>
+      </div>
+      <span class="prompt">vishal@backend:~$</span>
+      <code><span class="cmd">curl</span> <span class="flag">-s</span> <span class="path">localhost:8080/api/skills</span> <span class="pipe">|</span> <span class="tool">jq</span> <span class="arg">'group_by(.category)'</span></code>
+    </div>
+    <div class="result">
+      <div class="response-line">
+        <span class="status-badge">200 OK</span>
+        <span class="response-detail">7 groups · 6ms</span>
+      </div>
+      <div class="card skills-card">
+
+        <div class="skill-group">
+          <div class="group-head">-- category: languages</div>
+          <div class="chip-row">
+            <span class="chip">Java</span>
+            <span class="chip">SQL</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">HTML / CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="group-head">-- category: frameworks &amp; libraries</div>
+          <div class="chip-row">
+            <span class="chip">Spring Boot</span>
+            <span class="chip">Spring Security</span>
+            <span class="chip">Spring Data JPA (Hibernate)</span>
+            <span class="chip">JWT / OAuth2</span>
+            <span class="chip">Lombok</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="group-head">-- category: databases &amp; caching</div>
+          <div class="chip-row">
+            <span class="chip">MySQL</span>
+            <span class="chip">Redis (Redisson)</span>
+            <span class="chip">Flyway</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="group-head">-- category: tools &amp; devops</div>
+          <div class="chip-row">
+            <span class="chip">Docker</span>
+            <span class="chip">Docker Compose</span>
+            <span class="chip">Git / GitHub</span>
+            <span class="chip">GitHub Actions (CI)</span>
+            <span class="chip">Postman</span>
+            <span class="chip">Maven</span>
+            <span class="chip">Swagger / OpenAPI</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="group-head">-- category: testing</div>
+          <div class="chip-row">
+            <span class="chip">JUnit 5</span>
+            <span class="chip">Mockito</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="group-head">-- category: core concepts</div>
+          <div class="chip-row">
+            <span class="chip">REST API design</span>
+            <span class="chip">Role-based access control</span>
+            <span class="chip">Distributed locking &amp; concurrency</span>
+            <span class="chip">DTO pattern</span>
+            <span class="chip">Pagination &amp; filtering</span>
+          </div>
+        </div>
+
+        <div class="skill-group skill-group-last">
+          <div class="group-head">-- category: problem solving</div>
+          <div class="chip-row">
+            <a class="chip chip-link" href="https://leetcode.com/u/Vishal_Saravanan/" target="_blank" rel="noopener">DSA · Java · LeetCode ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUERY 4: CONTACT ===================== -->
+  <section class="qblock" id="q-contact">
+    <div class="query">
+      <div class="annotations">
+        <span class="ann">@GetMapping</span><span class="punc">(</span><span class="str">"/contact"</span><span class="punc">)</span><br>
+        <span class="ann">@Query</span><span class="punc">(</span><span class="str">"SELECT * FROM contact WHERE available = true"</span><span class="punc">)</span>
+      </div>
+      <span class="prompt">vishal@backend:~$</span>
+      <code><span class="cmd">curl</span> <span class="flag">-s</span> <span class="path">"localhost:8080/api/contact?available=true"</span> <span class="pipe">|</span> <span class="tool">jq</span></code>
+    </div>
+    <div class="result">
+      <div class="response-line">
+        <span class="status-badge">200 OK</span>
+        <span class="response-detail">5 rows · 4ms</span>
+      </div>
+      <div class="card contact-card">
+
+        <div class="contact-row">
+          <span class="contact-channel">linkedin</span>
+          <button class="contact-value copy-value" data-copy="linkedin.com/in/vishalsde" type="button">linkedin.com/in/vishalsde</button>
+          <a class="link-btn" href="https://www.linkedin.com/in/vishalsde" target="_blank" rel="noopener">open →</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-channel">github</span>
+          <button class="contact-value copy-value" data-copy="github.com/vishal-sde" type="button">github.com/vishal-sde</button>
+          <a class="link-btn" href="https://github.com/vishal-sde" target="_blank" rel="noopener">open →</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-channel">resume</span>
+          <span class="contact-value">Vishal_S_Resume.pdf</span>
+          <a class="link-btn" href="files/Vishal_S_Resume.pdf" target="_blank" rel="noopener">download →</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-channel">email</span>
+          <button class="contact-value copy-value" data-copy="vishalkulfi1529@gmail.com" type="button">vishalkulfi1529@gmail.com</button>
+          <a class="link-btn" href="mailto:vishalkulfi1529@gmail.com">open →</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-channel">phone</span>
+          <button class="contact-value copy-value" data-copy="+91 76958 05797" type="button">+91 76958 05797</button>
+          <a class="link-btn" href="tel:+917695805797">call →</a>
+        </div>
+        <div class="contact-row contact-row-last">
+          <span class="contact-channel">location</span>
+          <span class="contact-value">Thanjavur, Tamil Nadu — open to relocate</span>
+          <span class="link-btn link-btn-static">—</span>
+        </div>
+
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">tip: click a value to copy it · press j / k to move between queries</p>
+  </section>
+
+  <div class="class-close" aria-hidden="true">}</div>
+
+  <div class="session-end">
+    <span class="prompt">vishal@backend:~$</span>
+    <span class="cursor" aria-hidden="true">_</span>
+  </div>
+
+</main>
+
+<!-- ===================== FOOTER DOCK ===================== -->
+<footer class="dock" aria-label="Quick connections">
+  <a href="files/Vishal_S_Resume.pdf" target="_blank" rel="noopener" class="dock-link">
+    <span class="dock-dot" aria-hidden="true"></span> resume
+  </a>
+  <a href="mailto:vishalkulfi1529@gmail.com" class="dock-link">
+    <span class="dock-dot" aria-hidden="true"></span> mail
+  </a>
+  <a href="https://github.com/vishal-sde" target="_blank" rel="noopener" class="dock-link">
+    <span class="dock-dot" aria-hidden="true"></span> github
+  </a>
+  <a href="https://www.linkedin.com/in/vishalsde" target="_blank" rel="noopener" class="dock-link">
+    <span class="dock-dot" aria-hidden="true"></span> linkedin
+  </a>
+  <a href="https://leetcode.com/u/Vishal_Saravanan/" target="_blank" rel="noopener" class="dock-link">
+    <span class="dock-dot" aria-hidden="true"></span> leetcode
+  </a>
+</footer>
+
+<div class="sr-only" role="status" aria-live="polite" id="copy-announce"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
